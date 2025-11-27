@@ -1,0 +1,379 @@
+/* ===============================================
+   GLOBAL RESET & BASE
+================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #050010;
+    color: #fff;
+    overflow-x: hidden;
+    transition: 0.4s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Particles Behind Everything */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    z-index: -10;
+    background: #050010;
+}
+
+/* ===============================================
+   PRELOADER
+================================================ */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #050010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 70px;
+    height: 70px;
+    border: 6px solid #222;
+    border-top-color: #bb00ff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#loader h2 {
+    margin-top: 20px;
+    color: #bb00ff;
+    letter-spacing: 1px;
+}
+
+/* ===============================================
+   NAVBAR
+================================================ */
+.header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 0, 40, 0.4);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #bb00ff;
+}
+
+.logo span {
+    color: cyan;
+}
+
+.navlist {
+    display: flex;
+    gap: 30px;
+}
+
+.navlist a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navlist a:hover {
+    color: #bb00ff;
+}
+
+#theme-toggle {
+    padding: 10px;
+    border: none;
+    background: #bb00ff;
+    color: white;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ===============================================
+   FLOATING SOCIAL ICONS
+================================================ */
+.social-icons {
+    position: fixed;
+    top: 40%;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 500;
+}
+
+.social-icons a {
+    background: #bb00ff;
+    padding: 12px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+/* ===============================================
+   NEON BUTTON
+================================================ */
+.neon-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: transparent;
+    border: 2px solid #bb00ff;
+    color: #fff;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.neon-btn:hover {
+    color: #050010;
+    background: #bb00ff;
+    box-shadow: 0 0 20px #bb00ff, 0 0 50px #bb00ff;
+}
+
+/* ===============================================
+   GLASSMORPHISM CARD
+================================================ */
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(187, 0, 255, 0.15);
+}
+
+/* ===============================================
+   HERO SECTION
+================================================ */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    padding: 120px 8%;
+    align-items: center;
+}
+
+.hero-left h1 {
+    font-size: 55px;
+    line-height: 60px;
+}
+
+.hero-left span {
+    color: #bb00ff;
+}
+
+.hero-left h3 {
+    margin-top: 10px;
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.hero-left p {
+    margin-top: 15px;
+    width: 80%;
+    opacity: 0.8;
+}
+
+.hero-right img {
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #bb00ff;
+}
+
+/* ===============================================
+   SECTIONS
+================================================ */
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 40px;
+    color: #bb00ff;
+}
+
+/* ABOUT */
+.about p {
+    line-height: 1.8;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* SKILLS */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    padding: 40px;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.skill-card i {
+    font-size: 45px;
+    margin-bottom: 15px;
+    color: #bb00ff;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+}
+
+/* ===============================================
+   COUNTERS
+================================================ */
+.stats {
+    text-align: center;
+    padding: 60px 10%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.counter {
+    font-size: 55px;
+    color: cyan;
+    font-weight: bold;
+}
+
+/* ===============================================
+   PROJECTS & FILTERS
+================================================ */
+.filter-buttons {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #bb00ff;
+    background: transparent;
+    color: #fff;
+    border-radius: 6px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #bb00ff;
+    box-shadow: 0 0 15px #bb00ff;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+.project-card {
+    padding: 40px;
+    border-radius: 15px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+}
+
+/* ===============================================
+   TESTIMONIAL SLIDER
+================================================ */
+.testimonials {
+    padding: 80px 10%;
+}
+
+.swiper-slide {
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* ===============================================
+   CONTACT
+================================================ */
+.contact {
+    margin: 70px 10%;
+    text-align: center;
+    padding: 40px;
+}
+
+/* ===============================================
+   FOOTER WAVE
+================================================ */
+footer {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.wave {
+    width: 100%;
+}
+
+footer p {
+    margin-top: -40px;
+    padding-bottom: 30px;
+    opacity: 0.8;
+}
+
+/* ===============================================
+   RESPONSIVE
+================================================ */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
